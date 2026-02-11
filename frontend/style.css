@@ -1,0 +1,6 @@
+body { font-family: Arial; margin: 0; }
+.container { display: flex; height: 100vh; }
+aside { width: 200px; background: #222; color: white; padding: 15px; }
+button { margin: 5px; padding: 6px; }
+main { flex: 1; padding: 20px; }
+input { margin: 5px; padding: 6px; }

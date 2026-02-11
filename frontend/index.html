@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Thierobbs – Unified Ops Dashboard</title>
+
+  <!-- React + Babel -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+  <div id="root"></div>
+
+<script type="text/babel">
+
+const { useState } = React;
+
+function App() {
+  const [page, setPage] = useState("Dashboard");
+
+  return (
+    <div className="flex min-h-screen">
+      
+      {/* Sidebar */}
+      <aside className="w-64 bg-white shadow-md p-4">
+        <h1 className="text-xl font-bold mb-6">Thierobbs</h1>
+        {["Dashboard","Inbox","Leads","Bookings","Forms","Inventory","Staff"].map(p => (
+          <button
+            key={p}
+            onClick={() => setPage(p)}
+            className={`block w-full text-left p-2 rounded mb-2 ${
+              page === p ? "bg-blue-500 text-white" : "hover:bg-gray-100"
+            }`}
+          >
+            {p}
+          </button>
+        ))}
+      </aside>
+
+      {/* Main */}
+      <main className="flex-1 p-6">
+        <h2 className="text-2xl font-semibold mb-4">{page}</h2>
+
+        {page === "Dashboard" && <Dashboard />}
+        {page === "Inbox" && <Inbox />}
+        {page === "Leads" && <Leads />}
+        {page === "Bookings" && <Bookings />}
+        {page === "Forms" && <Forms />}
+        {page === "Inventory" && <Inventory />}
+        {page === "Staff" && <Staff />}
+      </main>
+    </div>
+  );
+}
+
+/* ---------------- PAGES ---------------- */
+
+function Dashboard() {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+      <Card title="Today's Bookings" value="5" />
+      <Card title="New Leads" value="12" />
+      <Card title="Pending Forms" value="3" />
+      <Card title="Inventory Alerts" value="1" alert />
+    </div>
+  );
+}
+
+function Card({ title, value, alert }) {
+  return (
+    <div className={`p-4 rounded shadow ${alert ? "bg-red-100" : "bg-white"}`}>
+      <p className="text-sm text-gray-600">{title}</p>
+      <p className="text-3xl font-bold">{value}</p>
+    </div>
+  );
+}
+
+function Inbox() {
+  return (
+    <div className="bg-white p-4 rounded shadow">
+      <p className="font-semibold mb-2">Email Conversations</p>
+      <ul className="space-y-2">
+        <li className="border p-2 rounded">📧 John Doe – Appointment Inquiry</li>
+        <li className="border p-2 rounded">📧 Automated: Booking Confirmation</li>
+        <li className="border p-2 rounded">📧 Reminder Sent – Pending Form</li>
+      </ul>
+    </div>
+  );
+}
+
+function Leads() {
+  return (
+    <table className="w-full bg-white rounded shadow">
+      <thead className="bg-gray-200">
+        <tr>
+          <th className="p-2">Name</th>
+          <th>Email</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr className="border-t">
+          <td className="p-2">John Doe</td>
+          <td>john@gmail.com</td>
+          <td>New</td>
+        </tr>
+        <tr className="border-t">
+          <td className="p-2">Sarah Smith</td>
+          <td>sarah@mail.com</td>
+          <td>Contacted</td>
+        </tr>
+      </tbody>
+    </table>
+  );
+}
+
+function Bookings() {
+  return (
+    <div className="bg-white p-4 rounded shadow">
+      <ul className="space-y-2">
+        <li className="border p-2 rounded">
+          📅 12 Feb – 10:00 AM – Consultation
+        </li>
+        <li className="border p-2 rounded">
+          📅 13 Feb – 2:00 PM – Follow-up
+        </li>
+      </ul>
+    </div>
+  );
+}
+
+function Forms() {
+  return (
+    <div className="bg-white p-4 rounded shadow">
+      <p>📝 Intake Form – Pending</p>
+      <p>📝 Agreement Form – Completed</p>
+    </div>
+  );
+}
+
+function Inventory() {
+  return (
+    <div className="bg-white p-4 rounded shadow">
+      <p>🧴 Gloves – 10 left (Low Stock)</p>
+      <button className="mt-2 px-4 py-1 bg-red-500 text-white rounded">
+        Send Vendor Alert
+      </button>
+    </div>
+  );
+}
+
+function Staff() {
+  return (
+    <div className="bg-white p-4 rounded shadow">
+      <p>👤 Staff: Alex (Inbox, Bookings)</p>
+      <p>👤 Staff: Maria (Forms)</p>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+
+</script>
+</body>
+</html>
